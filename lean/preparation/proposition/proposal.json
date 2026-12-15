@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$",
+      "id": "uniform-parameters",
+      "lean_fragment": "∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a pairwise balanced design on $n$ points",
+      "id": "design-existence",
+      "lean_fragment": "∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $2\\le |A_i|<n$ 的块 $A_i\\subseteq S$",
+      "id": "proper-blocks",
+      "lean_fragment": "∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every pair of distinct points of $S$ belongs to exactly one block.",
+      "id": "pair-uniqueness",
+      "lean_fragment": "∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "块大小至多有三种取值",
+      "id": "size-count",
+      "lean_fragment": "(blocks.image (fun block => block.card)).card ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且每个块 $A_i$ 都满足下列界？\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$",
+      "id": "all-block-error",
+      "lean_fragment": "∀ block ∈ blocks,\n              |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C * (n : ℝ) ^ (1 / 2 - c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e101e9419b6409513431934d5db00ddf6da13f7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the three-size question with one pair of positive constants and one threshold shared by all designs.",
+      "credit": "P. Erdős and J. Larson proved the estimate with at most six block sizes and asked whether three suffice (1982, pp. 131–132).",
+      "motivation": "Can the block sizes take at most three values while staying within a uniform power-saving error of the square root of the number of points?",
+      "statement": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points with at most three distinct block sizes and with\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
+      "title": "Near-uniform pairwise balanced designs with at most three block sizes"
+    },
+    "zh": {
+      "contribution": "Lean 用一个命题表达三种块大小的提问，两项正常数和阈值由所有点数对应的设计共用。",
+      "credit": "P. Erdős 和 J. Larson 用至多六种块大小证明了该估计，并询问三种是否足够（1982 年，第 131–132 页）。",
+      "motivation": "在所有块的大小都与点数的平方根相差一个统一的幂次误差时，能否将块大小限制在三种以内？",
+      "statement": "是否存在实常数 $c>0$ 和 $C>0$ 及阈值 $N$，使得对每个整数 $n\\ge N$，都有一个 $n$ 点的成对平衡区组设计，块大小至多有三种取值，且每个块 $A_i$ 都满足下列界？\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$",
+      "title": "至多有三种块大小的近均匀成对平衡区组设计"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073906-32FD-NearUniformPairwiseBalancedDesignsWithAtMostThreeBlockSizes",
+  "review_scope": {
+    "boundary_cases": "n=N 属于适用范围。阈值可增至 3，保留所有充分大点数。块大小可恰为 2，大小恰为 n 的整点集块被排除。大小种数可少于 3。",
+    "correspondence": {
+      "conclusion": "每个达到阈值的点数都存在一个成对平衡区组设计，大小最多有三种，所有块的大小均落在式（1）的双侧误差内。",
+      "correspondence": "任意 n 点集合可通过双射改用 Fin n。块大小的像集计数和实数绝对值分别表达种数上限及一致误差。",
+      "definitions": "第 129 页正文定义有限点集上的区组。每个块至少有两个点且真包含于点集，每对不同点恰被一个块覆盖。",
+      "hypotheses": "点数达到一个统一阈值。幂次改进量和大 O 常数是先于点数量化的正实数。",
+      "reviewer": "site-review-576jkJ0rQevyGOlXlLcpQ_LckyO7XOl79zgt48hZ1V0",
+      "scope": "三种大小是第 132 页的独立是非问。紧随其后的两种大小是更强的提问。第 130 页式（3）另问常数误差。",
+      "source_statement": "Erdős–Larson 1982 年印刷第 132 页，定理 1 两个证明之后的段落。三种大小承接第 131 页构造及第 129 页式（1）。"
+    },
+    "dependencies": "目标使用 Mathlib 的有限集、实数平方根与实数幂，以及本文件的 IsProperPBD。原刊第 129 页正文、式（1）和第 131–132 页给出数学对应依据。",
+    "domains": "点数和阈值取自然数。块为有限子集，大小取自然数，误差在实数中度量。",
+    "nonvacuity": "每个有限阈值之后有无穷多个点数。此范围内不同点对的存在及唯一覆盖强制区组族非空。",
+    "preparer": "site-publication-4e101e9419b6409513431934d5db00ddf6da13f7",
+    "reviewer": "site-review-576jkJ0rQevyGOlXlLcpQ_LckyO7XOl79zgt48hZ1V0",
+    "source_sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306",
+    "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Erdős",
+      "J. Larson"
+    ],
+    "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to three.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to three.",
+    "revision": "4e101e9419b6409513431934d5db00ddf6da13f7",
+    "sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306"
+  },
+  "source_digest": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306",
+  "sources": {
+    "README.md": {
+      "sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ErdosLarsonTarget.IsProperPBD {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n) ∧\n    ∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block\n\n/-- Erdős and Larson, 1982, printed page 132, three block sizes. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks ∧\n          (blocks.image (fun block => block.card)).card ≤ 3 ∧\n            ∀ block ∈ blocks,\n              |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C * (n : ℝ) ^ (1 / 2 - c)\n",
+    "state": "preparing",
+    "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1"
+  },
+  "target_id": "proposition"
+}

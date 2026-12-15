@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "包括 n=N，阈值可以增大。",
+      "clause": "uniform-parameters",
+      "conclusion": "同一组参数用于全部足够大的点数。",
+      "definitions": "N 展开“充分大”，C 展开统一大 O 上界。",
+      "dependencies": "原刊第 129 页定理 1 与式（1）。",
+      "hypotheses": "c、C 严格为正，点数落在 N 及以后。",
+      "nonvacuity": "对任何自然数 N 都有点数需要构造。",
+      "quantifiers": "先存在实数 c、C 和自然数 N，再量化每个 n≥N。",
+      "scope_and_credit": "原刊摘要写 c>0。定理 1 给出统一幂次估计，三种大小问沿用该估计的存在式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限点集可按任意双射重标。重复的合法块会使其中的点对覆盖两次。",
+      "clause": "design-existence",
+      "conclusion": "原问允许随 n 选择设计。",
+      "definitions": "Fin n 是 n 点集，Finset (Finset (Fin n)) 代表有限块族。",
+      "dependencies": "本文件的 IsProperPBD 与原刊第 129 页正文。",
+      "hypotheses": "这个块族需满足 IsProperPBD。",
+      "nonvacuity": "对每个大 n 都实际要求一个合格的块族。",
+      "quantifiers": "每个合格的 n 各自存在一个块族。",
+      "scope_and_credit": "原刊以 n 点集 S 表述设计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许二点块，排除单点块与全体点组成的块。",
+      "clause": "proper-blocks",
+      "conclusion": "每个块是至少含两个点的真子集。",
+      "definitions": "块是 Fin n 的有限子集，card 表示其点数。",
+      "dependencies": "原刊第 129 页正文首段。",
+      "hypotheses": "保留弱下界 2 和严格上界 n。",
+      "nonvacuity": "任一覆盖不同点对的块都受该限制。",
+      "quantifiers": "块大小限制适用于块族里的每个块。",
+      "scope_and_credit": "原刊定义的大小条件在 Lean 中显式保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换 x、y 得到同一覆盖要求。相等点对位于前提之外。",
+      "clause": "pair-uniqueness",
+      "conclusion": "不同点对恰被覆盖一次。",
+      "definitions": "Lean 的 ∃! 同时要求存在及唯一。",
+      "dependencies": "原刊第 129 页正文首段。",
+      "hypotheses": "两个点都属于 Fin n 且互异。",
+      "nonvacuity": "充分大的点集中有不同点对，空族无法覆盖。",
+      "quantifiers": "任取 x、y，如果 x≠y，就存在唯一的成员块同时包含二者。",
+      "scope_and_credit": "该条件是原刊的成对平衡要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一、二、三种均满足上限。",
+      "clause": "size-count",
+      "conclusion": "各种大小合计至多三种。",
+      "definitions": "image 将每块送到其大小并合并相同大小，再对像集取基数。",
+      "dependencies": "原刊第 131 页构造上界和第 132 页提问。",
+      "hypotheses": "计数对象是构成设计的块。",
+      "nonvacuity": "覆盖不同点对意味着至少有一个大小值。",
+      "quantifiers": "每个所选设计分别满足大小种数上限。",
+      "scope_and_credit": "Erdős 和 Larson 给出至多六种的构造，随后询问能否降至三种，并提及两种。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许误差恰达上界。可以把 N 增至 3，使实数幂的底恒正。",
+      "clause": "all-block-error",
+      "conclusion": "每个块的双侧偏差不超过 C n^(1/2−c)。",
+      "definitions": "块大小转为实数，减去 sqrt(n)，取绝对值。指数为 1/2−c。",
+      "dependencies": "原刊第 129 页式（1）及第 132 页对定理 1 构造的引用。",
+      "hypotheses": "同一 n≥N 和同一所选区组族。",
+      "nonvacuity": "覆盖要求保证有块接受此约束，且相对误差上界 C n^(−c) 趋于零。",
+      "quantifiers": "量化所选设计的每一个成员块，沿用外层同一 c 和 C。",
+      "scope_and_credit": "原刊定理 1 的幂次误差适用于全部块。现查书面材料中的常数下界结果与本条覆盖范围不同。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d590d2069d2ae70a99544e047f38f4f0887d4122bf7aa2a654903f6391f948a7",
+  "repository": "lean4human/L4H-20261215-073906-32FD-NearUniformPairwiseBalancedDesignsWithAtMostThreeBlockSizes",
+  "reviewer_operation": "site-review-576jkJ0rQevyGOlXlLcpQ_LckyO7XOl79zgt48hZ1V0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 132 页明确问能否把定理 1 构造的六种大小降至三种。第 129 页式（1）量化所有充分大点数和每个块，其 O 项等价于一个统一正实数倍的双侧误差。第 129 页定义补齐真子集和唯一覆盖。冻结命题为完整存在式，证明给出肯定答案，否证排除每组正参数和阈值。第 133–134 页的条件构造列出至多五种大小，用于式（4）。",
+  "source_digest": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306",
+  "target_id": "proposition"
+}

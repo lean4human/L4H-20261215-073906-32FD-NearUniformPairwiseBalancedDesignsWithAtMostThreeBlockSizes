@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1",
-      "source": {
-        "revision": "4e101e9419b6409513431934d5db00ddf6da13f7",
-        "path": "README.md",
-        "sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306",
-        "authors": [
-          "P. Erdős",
-          "J. Larson"
-        ],
-        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to three.",
-        "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to three."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points with at most three distinct block sizes and with\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
@@ -36,7 +23,44 @@
           "title": "至多有三种块大小的近均匀成对平衡区组设计",
           "value": "在保留原文定理 1 的统一幂次改进界时，检验各个充分大点集上能否减少块大小的取值种数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=N 属于适用范围。阈值可增至 3，保留所有充分大点数。块大小可恰为 2，大小恰为 n 的整点集块被排除。大小种数可少于 3。",
+        "correspondence": {
+          "conclusion": "每个达到阈值的点数都存在一个成对平衡区组设计，大小最多有三种，所有块的大小均落在式（1）的双侧误差内。",
+          "correspondence": "任意 n 点集合可通过双射改用 Fin n。块大小的像集计数和实数绝对值分别表达种数上限及一致误差。",
+          "definitions": "第 129 页正文定义有限点集上的区组。每个块至少有两个点且真包含于点集，每对不同点恰被一个块覆盖。",
+          "hypotheses": "点数达到一个统一阈值。幂次改进量和大 O 常数是先于点数量化的正实数。",
+          "reviewer": "site-review-576jkJ0rQevyGOlXlLcpQ_LckyO7XOl79zgt48hZ1V0",
+          "scope": "三种大小是第 132 页的独立是非问。紧随其后的两种大小是更强的提问。第 130 页式（3）另问常数误差。",
+          "source_statement": "Erdős–Larson 1982 年印刷第 132 页，定理 1 两个证明之后的段落。三种大小承接第 131 页构造及第 129 页式（1）。"
+        },
+        "dependencies": "目标使用 Mathlib 的有限集、实数平方根与实数幂，以及本文件的 IsProperPBD。原刊第 129 页正文、式（1）和第 131–132 页给出数学对应依据。",
+        "domains": "点数和阈值取自然数。块为有限子集，大小取自然数，误差在实数中度量。",
+        "evidence": {
+          "audit_sha256": "da36cd5be77fd6aefc0a70484a5a701e14ec6f72c4501fb44f4831296858b166",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d590d2069d2ae70a99544e047f38f4f0887d4122bf7aa2a654903f6391f948a7"
+        },
+        "nonvacuity": "每个有限阈值之后有无穷多个点数。此范围内不同点对的存在及唯一覆盖强制区组族非空。",
+        "preparer": "site-publication-4e101e9419b6409513431934d5db00ddf6da13f7",
+        "reviewer": "site-review-576jkJ0rQevyGOlXlLcpQ_LckyO7XOl79zgt48hZ1V0",
+        "source_sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306",
+        "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1"
+      },
+      "source": {
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to three.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to three.",
+        "revision": "4e101e9419b6409513431934d5db00ddf6da13f7",
+        "sha256": "8f5fe1f4bcb22006217debf046890d51f441b4e3f04c956804dfd55faea35306"
+      },
+      "state": "ready",
+      "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1"
     }
   }
 }
