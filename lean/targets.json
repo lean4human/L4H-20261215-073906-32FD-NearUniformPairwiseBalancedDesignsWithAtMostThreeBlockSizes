@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-073906-32FD-NearUniformPairwiseBalancedDesignsWithAtMostThreeBlockSizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "373b38429724571488f17088fb7d40319ea856813c14bc4b15dd0ac69e2b57a1",
+      "source": {
+        "revision": "b73a68c86892c057f5f2aef056e3ea4103234bf0",
+        "path": "README.md",
+        "sha256": "8e0f89235693d753c37925adb5e99dfd22e883dfd28cb18b789f3b5161d16709",
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to three.",
+        "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points with at most three distinct block sizes and with\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
+          "title": "Near-uniform pairwise balanced designs with at most three block sizes",
+          "value": "Captures how few distinct sizes suffice while retaining the power-saving estimate of Theorem 1 for every sufficiently large ground set."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$ 和 $C>0$ 及阈值 $N$，使得对每个整数 $n\\ge N$，都有一个 $n$ 点的成对平衡区组设计，块大小至多有三种取值，且每个块 $A_i$ 都满足下列界？\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$",
+          "title": "至多有三种块大小的近均匀成对平衡区组设计",
+          "value": "在保留原文定理 1 的统一幂次改进界时，检验各个充分大点集上能否减少块大小的取值种数。"
+        }
+      }
+    }
+  }
 }
